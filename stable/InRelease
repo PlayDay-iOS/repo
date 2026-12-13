@@ -1,0 +1,48 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA256
+
+Origin: PlayDay-iOS (Stable)
+Label: PlayDay-iOS (Stable)
+Suite: stable
+Codename: stable
+Date: Sun, 13 Dec 2026 14:03:10 UTC
+Architectures: iphoneos-arm iphoneos-arm64 all
+Components: .
+Description: APT repository for iOS packages published by PlayDay. (Stable)
+MD5Sum:
+ d8fb28470706a20f0d69d7bf70f20610           197017 Packages
+ 5ec5f1ffe556d7f3e138fdb3eebbe167            35736 Packages.bz2
+ 8f57480d85b0d0cd1ec7c73f81e08069            34017 Packages.gz
+ bb65a0b5f88955dca24ca8a324bf490a            35984 Packages.xz
+SHA1:
+ 3da100b75e7c384a81e2d383478fb4ae805908ba           197017 Packages
+ 976ee136b01c9acac4400cd1a3769b20786660dc            35736 Packages.bz2
+ 7473ede90f4dc5bdd36a5ad196103c19dc413108            34017 Packages.gz
+ 8ed27260573a767a918cc8476ad1916aae1885e8            35984 Packages.xz
+SHA256:
+ f336a24e9665095c32b10f27107e9bace1a74554ab42533ecd818da366c6ee8d           197017 Packages
+ d641a59ea3aa80e4a73190a0ee16e0050449cdf469deb30b3a7f9f7c19479083            35736 Packages.bz2
+ 1d5f5cde470c2bdb66616efeef3307de709e03184fbc990263f08608c23e7cd9            34017 Packages.gz
+ eb9325f23da67820b739cef1523384e9558ec1f418aceaaecba79115dbebd181            35984 Packages.xz
+SHA512:
+ 3f4c7be599f29dc71f131a8bc48db83d3ed11360087be6cd80fdeb8ac5f28d4f3cf65a16689f186d4bbf8932ffefccb1dd1ddf365340ce925f3731091248d8da           197017 Packages
+ 8731102c17d5bea129cebcd50bccd4c179efdb0fc81de4440d908f42524495d8c3891535c1bb3d5c8bfcb8766053fdf28814e3495064f7d4a3f1a50d9ebbece5            35736 Packages.bz2
+ e5b4f9083c0d3b2d6f45000b915e397b93051cf52c34a518ad16db18b8e78d173a8ffe3c757b9fd8c198c128a658061d673b0fe7dddf2f42b175e50a98157365            34017 Packages.gz
+ 1537b66132945f355ff80758ae20eb8cb83d454590e7aa615ad9e2d39f76a93259577b188e1a9117830df2efdbd1b99358299d789795b807eddd25b583602ca6            35984 Packages.xz
+
+-----BEGIN PGP SIGNATURE-----
+
+wsGpBAEBCABdBYJrHqYACRDvMU6FgBAigzUUAAAAAAAcABBzYWx0QG5vdGF0aW9u
+cy5vcGVucGdwanMub3Jn0VYxy8l88gICcMaD2LehRRYhBOsxuKMUkEDQE6Ayyu8x
+ToWAECKDAAChOBAAwWtoFRAoGNYdCSAlzD9puIUZA5ERmWiSncAj9Ou5eBRRI0HZ
+Q5LIH6Di8P5olUwRdtrDygh5fVYFEgPmm9ESzsIyZgQpHdskCEMtH+GXQ1AF9OuP
+fZHEc3P/xO2Eg0QCfN+7Sm1PWTfKO28+fTcInIwCEa/2qSqJ7TQyEBFhIth7NcL7
+m/iBX7D04O3u+SKV+tf05kfzjIMcCTWZuyyPmYJmMMXwl3xyMVW9WyMFPTcJ4iIH
+2jgIAXh14E4xxvQ1jPop3chGgzUWRaAkN7O4/Y2g+8QIinv8jdO45MSb0ew49VT4
+E+alxcB3vUl5MNtUZeFmqzj4mG09Ck1VIjO4MJAM7MDt7Eu1FDXCOggNeUyX87O1
+Je6X4kSozdEhuc32unESwa8SjWNTv1gLuJTGTGGlegLH78jjsVRMffyidc1TkBDu
+L7zfdmgWH4FJ2nHrpkm8ZgWeHTvVCsruL5KUZKDR0YJyA4tvJqAyj8y0XNzo0QDY
+QJt0b+kbaJIkxA5brq3PUKbLBdAsI3ub9+CGQy4pXkGCsefkUvCTbo5veIiyosCZ
+xwKSXDf5/R/OQBSQtpgKbHfrd26zBCz8Shwhgx+IHQn1UJkEixE5UrFYGZFEXmQU
+rGMR6TaTHIhXv8Nk2et64E5i9lGlhzxEaZKLyj803RaJFc6h+GaAJmqNKYk=
+-----END PGP SIGNATURE-----
