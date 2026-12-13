@@ -1,0 +1,15 @@
+name: Other
+description: Repository tooling, depictions, documentation, and questions.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Package installs fine but doesn't work? Open an issue on that package's own repository instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, including any error output.
+    validations:
+      required: true

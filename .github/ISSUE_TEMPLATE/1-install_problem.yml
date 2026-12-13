@@ -1,0 +1,74 @@
+name: Install or download problem
+description: The repository won't load, or a package fails to download or install.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Package installs fine but doesn't work? Open an issue on that package's own repository instead.
+
+  - type: dropdown
+    id: package-manager
+    attributes:
+      label: Package manager
+      options:
+        - Cydia
+        - Sileo
+        - Zebra
+        - Installer
+        - apt (command line)
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: package-manager-version
+    attributes:
+      label: Package manager version
+      description: Shown in the package manager's settings or about screen. If Other, also name the package manager.
+
+  - type: input
+    id: device
+    attributes:
+      label: Device model
+      placeholder: iPhone 4s, iPod touch 5, iPad 2, ...
+    validations:
+      required: true
+
+  - type: input
+    id: ios
+    attributes:
+      label: iOS version
+      placeholder: "9.3.5"
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Source URL
+      description: The repository URL exactly as added in your package manager.
+      placeholder: https://github.com/PlayDay-iOS/repo/raw/dist/stable/
+    validations:
+      required: true
+
+  - type: input
+    id: package
+    attributes:
+      label: Package
+      description: Package and version you tried to install. Leave empty if the repository itself fails to load.
+      placeholder: LegacyWiFiFix 0.2.4
+
+  - type: textarea
+    id: error
+    attributes:
+      label: Error
+      description: The exact error message.
+    validations:
+      required: true
+
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: The part of the package manager's log that shows the failing URL. A screenshot is fine.
