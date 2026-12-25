@@ -7,7 +7,6 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime/debug"
-	"strconv"
 	"syscall"
 	"time"
 
@@ -58,7 +57,6 @@ var (
 	flagTemplate          string
 	flagAllowlist         string
 	flagSuite             string
-	flagPrereleases       bool
 	flagImportTimeout     time.Duration
 	flagDepictionTemplate string
 	flagDepictionStyle    string
@@ -78,7 +76,6 @@ func init() {
 
 	importCmd.Flags().StringVar(&flagAllowlist, "allowlist", "", "Path to allowlist file (default: <cwd>/org-import-allowlist.txt)")
 	importCmd.Flags().StringVar(&flagSuite, "suite", "", "Target suite (default: first entry of metadata.suites, or TARGET_SUITE env)")
-	importCmd.Flags().BoolVar(&flagPrereleases, "include-prereleases", false, "Include prerelease assets")
 	importCmd.Flags().DurationVar(&flagImportTimeout, "timeout", 0, "Upper bound for the import run (e.g. 30m, 2h); 0 = use built-in default")
 
 	rootCmd.AddCommand(buildCmd, importCmd, renderCmd)
@@ -159,15 +156,6 @@ func runImport(cmd *cobra.Command, args []string) error {
 		suite = os.Getenv("TARGET_SUITE")
 	}
 
-	prereleases := flagPrereleases
-	if !cmd.Flags().Changed("include-prereleases") {
-		if envVal := os.Getenv("INCLUDE_PRERELEASES"); envVal != "" {
-			if v, parseErr := strconv.ParseBool(envVal); parseErr == nil {
-				prereleases = v
-			}
-		}
-	}
-
 	timeout := flagImportTimeout
 	if !cmd.Flags().Changed("timeout") {
 		if envVal := os.Getenv("IMPORT_TIMEOUT"); envVal != "" {
@@ -180,14 +168,13 @@ func runImport(cmd *cobra.Command, args []string) error {
 	}
 
 	return ghimport.Run(cmd.Context(), ghimport.Options{
-		RootDir:            root,
-		ConfigPath:         cfgPath,
-		AllowlistPath:      allowlist,
-		Suite:              suite,
-		IncludePrereleases: prereleases,
-		Token:              ghToken(),
-		APIBase:            os.Getenv("GITHUB_API_BASE"),
-		Timeout:            timeout,
+		RootDir:       root,
+		ConfigPath:    cfgPath,
+		AllowlistPath: allowlist,
+		Suite:         suite,
+		Token:         ghToken(),
+		APIBase:       os.Getenv("GITHUB_API_BASE"),
+		Timeout:       timeout,
 	})
 }
 

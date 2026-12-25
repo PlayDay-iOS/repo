@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 
 	"github.com/PlayDay-iOS/repo/internal/fileutil"
@@ -55,8 +56,8 @@ func TestCollectDebAssets_FiltersCorrectly(t *testing.T) {
 	}
 
 	assets = collectDebAssets(releases, true)
-	if len(assets) != 2 {
-		t.Fatalf("expected 2 assets (with prereleases), got %d", len(assets))
+	if len(assets) != 1 || assets[0].name != "tweak-beta.deb" {
+		t.Fatalf("expected only tweak-beta.deb (prereleases only), got %v", assets)
 	}
 }
 
@@ -71,7 +72,7 @@ func TestCollectDebAssets_SkipsDrafts(t *testing.T) {
 			},
 		},
 	}
-	if got := collectDebAssets(releases, true); len(got) != 0 {
+	if got := slices.Concat(collectDebAssets(releases, false), collectDebAssets(releases, true)); len(got) != 0 {
 		t.Errorf("drafts should be skipped, got %d assets", len(got))
 	}
 }

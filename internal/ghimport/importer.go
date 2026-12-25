@@ -23,14 +23,13 @@ const DefaultTimeout = 30 * time.Minute
 
 // Options configures the import command.
 type Options struct {
-	RootDir            string
-	ConfigPath         string
-	AllowlistPath      string
-	Suite              string
-	IncludePrereleases bool
-	Token              string        // GitHub API token (GH_TOKEN or GITHUB_TOKEN)
-	APIBase            string        // GitHub API base URL (default: https://api.github.com)
-	Timeout            time.Duration // upper bound for the import run; zero = DefaultTimeout
+	RootDir       string
+	ConfigPath    string
+	AllowlistPath string
+	Suite         string
+	Token         string        // GitHub API token (GH_TOKEN or GITHUB_TOKEN)
+	APIBase       string        // GitHub API base URL (default: https://api.github.com)
+	Timeout       time.Duration // upper bound for the import run; zero = DefaultTimeout
 }
 
 // filePlacer holds the functions used for placing files into the pool.
@@ -82,6 +81,10 @@ func Run(ctx context.Context, opts Options) error {
 		return nil
 	}
 
+	// The primary suite carries every full release. Overlay suites hold only what
+	// the primary suite does not, so they carry the pre-releases.
+	prereleases := suite != cfg.PrimarySuite()
+
 	perPage := 100
 	client, err := NewGitHubClient(opts.Token, opts.APIBase)
 	if err != nil {
@@ -126,7 +129,7 @@ func Run(ctx context.Context, opts Options) error {
 			continue
 		}
 
-		assets := collectDebAssets(releases, opts.IncludePrereleases)
+		assets := collectDebAssets(releases, prereleases)
 		if len(assets) == 0 {
 			log.Info("no matching .deb assets found", "repo", repoName)
 			continue
@@ -146,8 +149,61 @@ func Run(ctx context.Context, opts Options) error {
 		}
 	}
 
-	log.Info("import complete", "suite", suite, "added", added, "skipped", skipped, "rejected", rejected)
+	pruned, err := pruneOverlays(runCtx, log, opts.RootDir, cfg)
+	if err != nil {
+		return fmt.Errorf("pruning overlay suites: %w", err)
+	}
+
+	log.Info("import complete", "suite", suite, "added", added, "skipped", skipped, "rejected", rejected, "pruned", pruned)
 	return nil
+}
+
+// pruneOverlays deletes every overlay .deb whose package, version and
+// architecture the primary suite also carries, and returns how many it deleted.
+// Content is not compared: clients cannot tell apart two builds of one version,
+// so the primary suite's build wins.
+func pruneOverlays(ctx context.Context, log *slog.Logger, rootDir string, cfg *config.RepoConfig) (int, error) {
+	type identity struct{ pkg, ver, arch string }
+	identify := func(e *deb.PackageEntry) identity {
+		return identity{e.Control.Get("Package"), e.Control.Get("Version"), e.Control.Get("Architecture")}
+	}
+	scan := func(suite string) ([]*deb.PackageEntry, error) {
+		dir := filepath.Join(rootDir, "pool", suite, cfg.Component)
+		if _, err := os.Stat(dir); os.IsNotExist(err) {
+			return nil, nil
+		}
+		return deb.ScanPool(ctx, rootDir, dir, cfg.AllowedArchitectures())
+	}
+
+	primary, err := scan(cfg.PrimarySuite())
+	if err != nil {
+		return 0, err
+	}
+	inPrimary := make(map[identity]*deb.PackageEntry, len(primary))
+	for _, e := range primary {
+		inPrimary[identify(e)] = e
+	}
+
+	pruned := 0
+	for _, suite := range cfg.Suites[1:] {
+		entries, err := scan(suite)
+		if err != nil {
+			return pruned, err
+		}
+		for _, e := range entries {
+			p, ok := inPrimary[identify(e)]
+			// A primary entry can be a symlink to this very file.
+			if !ok || p.CanonicalPath == e.Path {
+				continue
+			}
+			if err := os.Remove(e.Path); err != nil {
+				return pruned, err
+			}
+			pruned++
+			log.Info("pruned from overlay, primary suite carries it", "suite", suite, "name", filepath.Base(e.Path), "identical", p.SHA256 == e.SHA256)
+		}
+	}
+	return pruned, nil
 }
 
 type assetResult int
@@ -256,13 +312,15 @@ type debAsset struct {
 	tagName     string // release tag name, for logging only
 }
 
-func collectDebAssets(releases []*github.RepositoryRelease, includePrereleases bool) []debAsset {
+// collectDebAssets returns the .deb assets of either the pre-releases or the
+// full releases, never both.
+func collectDebAssets(releases []*github.RepositoryRelease, prereleases bool) []debAsset {
 	var assets []debAsset
 	for _, r := range releases {
 		if r.GetDraft() {
 			continue
 		}
-		if !includePrereleases && r.GetPrerelease() {
+		if r.GetPrerelease() != prereleases {
 			continue
 		}
 		for _, a := range r.Assets {

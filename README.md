@@ -124,7 +124,7 @@ deploy, so a package dropped from `pool/` disappears with the next push.
 
 ```sh
 repotool build  [--output _site] [--dist-output _dist] [--config repo.toml] [--template <path>] [--depiction-template <path>] [--depiction-style <path>]
-repotool import [--config repo.toml] [--allowlist org-import-allowlist.txt] [--suite <name>] [--include-prereleases] [--timeout 30m]
+repotool import [--config repo.toml] [--allowlist org-import-allowlist.txt] [--suite <name>] [--timeout 30m]
 repotool render [--output _site] [--config repo.toml] [--template <path>]
 repotool --version
 ```
@@ -152,7 +152,6 @@ The `--suite` flag on `import` defaults to the first entry of `metadata.suites` 
 | `GITHUB_API_BASE`           | Alternate GitHub API endpoint (e.g. GitHub Enterprise).                   |
 | `ORG_NAME`                  | Overrides `github.org_name` from `repo.toml`.                             |
 | `TARGET_SUITE`              | Default target suite for `import` when `--suite` is not passed.           |
-| `INCLUDE_PRERELEASES`       | `true`/`false`; default for `--include-prereleases` when flag not passed. |
 | `IMPORT_TIMEOUT`            | Go duration (e.g. `30m`, `2h`); default for `--timeout` on `import`.      |
 
 ### Configuration schema
@@ -219,8 +218,10 @@ How it works:
 1. Add allowed repository names to `org-import-allowlist.txt`.
 2. Run the import workflow manually or wait for the schedule.
 3. Set `target_suite` to the desired suite name when running manually (defaults to `stable`).
-4. Imported packages are validated and placed into `pool/<target_suite>/<component>/`.
-5. The import workflow commits new packages and triggers the build/deploy workflow, which publishes updated metadata.
+4. The target suite decides what is imported: the primary suite takes only full releases, an overlay takes only pre-releases.
+5. Imported packages are validated and placed into `pool/<target_suite>/<component>/`.
+6. Any overlay `.deb` whose package, version and architecture the primary suite also carries is deleted from the overlay's pool, even if its content differs. This is how a promoted pre-release leaves `beta`.
+7. The import workflow commits the pool changes and triggers the build/deploy workflow, which publishes updated metadata.
 
 Validation checks:
 

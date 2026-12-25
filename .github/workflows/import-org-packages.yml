@@ -6,18 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       target_suite:
-        description: "Target suite for imported packages"
+        description: "Target suite (stable takes full releases, beta takes pre-releases)"
         required: false
         default: "stable"
         type: choice
         options: # keep in sync with metadata.suites in repo.toml
           - "stable"
           - "beta"
-      include_prereleases:
-        description: "Include prerelease assets"
-        required: false
-        default: false
-        type: boolean
   push:
     branches:
       - main
@@ -59,7 +54,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.ORG_REPO_READ_TOKEN }}
           TARGET_SUITE: ${{ inputs.target_suite || 'stable' }}
-          INCLUDE_PRERELEASES: ${{ inputs.include_prereleases || 'false' }}
         run: ./repotool import
 
       - name: Commit imported packages
