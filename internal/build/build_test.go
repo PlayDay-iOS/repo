@@ -554,3 +554,33 @@ func TestRun_SymlinkCrossSuite_UsesInSuiteRelativeFilename(t *testing.T) {
 		}
 	}
 }
+
+func TestRun_OnlyOverlaysCarrySuiteSuffix(t *testing.T) {
+	t.Parallel()
+	root, opts := newTestRepoMultiSuite(t, nil, nil)
+	cfg, err := os.ReadFile(filepath.Join(root, "repo.toml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	patched := strings.Replace(string(cfg), "[metadata]\n",
+		"[metadata]\norigin = \"Org\"\nlabel = \"Lab\"\ndescription = \"Desc\"\n", 1)
+	if err := os.WriteFile(filepath.Join(root, "repo.toml"), []byte(patched), 0644); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := Run(context.Background(), opts); err != nil {
+		t.Fatalf("Run failed: %v", err)
+	}
+
+	for suite, suffix := range map[string]string{"stable": "", "beta": " (Beta)"} {
+		data, err := os.ReadFile(filepath.Join(opts.DistDir, suite, "Release"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, want := range []string{"Origin: Org", "Label: Lab", "Description: Desc"} {
+			if !strings.Contains(string(data), want+suffix+"\n") {
+				t.Errorf("%s Release should contain %q:\n%s", suite, want+suffix, data)
+			}
+		}
+	}
+}

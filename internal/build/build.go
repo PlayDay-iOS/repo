@@ -196,7 +196,12 @@ func buildSuite(ctx context.Context, opts Options, cfg *config.RepoConfig, suite
 		return nil, fmt.Errorf("copying suite icon for %s: %w", suite, err)
 	}
 
-	suiteSuffix := " (" + page.TitleCase(suite) + ")"
+	// Package managers show Origin or Label as the source name, so only overlays
+	// are marked.
+	suiteSuffix := ""
+	if suite != cfg.PrimarySuite() {
+		suiteSuffix = " (" + page.TitleCase(suite) + ")"
+	}
 	withSuffix := func(base string) string {
 		if base == "" {
 			return ""
