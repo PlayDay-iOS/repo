@@ -4,6 +4,7 @@
 # tweak-one
 # tweak-two
 
+AppleIDFix
 LegacyWiFiFix
 LowerInstall
 StashUnified
