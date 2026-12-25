@@ -1,0 +1,79 @@
+Package: dev.playday3008.lowerinstall
+Name: LowerInstall
+Depends: mobilesubstrate, preferenceloader, firmware (>= 9.0)
+Conflicts: com.julioverne.lowerinstall
+Description: Install apps that require a newer iOS version. Hooks installd to skip device-family/thinning/metadata checks, and spoofs the App Store User-Agent (itunesstored on iOS 9, appstored on iOS 10+) so metadata servers return IPAs for a spoofed OS version. Inspired by julioverne/LowerInstall.
+Maintainer: PlayDay <18056374+playday3008@users.noreply.github.com>
+Author: PlayDay
+Section: Tweaks
+Architecture: iphoneos-arm
+Version: 1.0.0
+Installed-Size: 580
+Depiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.0.0_iphoneos-arm/depiction.html
+SileoDepiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.0.0_iphoneos-arm/sileo.json
+Filename: dev.playday3008.lowerinstall_1.0.0_iphoneos-arm.deb
+Size: 30156
+MD5sum: ca92b3e11086c084f7bc98fe84707679
+SHA1: ba91c0069632fe5b96f086e664bae31a0ac9f542
+SHA256: 6c41044abc19dfb0507072059b53f671e139e87992df11d00d7ba3a4fd9c5940
+SHA512: 1d315ca5a58fa368f23f747ad939678d6af21d79ba4bec02b4013d958c561d08eed121425eeb585a06230bdf555db4ec4c3af81a2fe0b2f0ce8bfaf8725c5e4e
+
+Package: dev.playday3008.lowerinstall
+Name: LowerInstall
+Depends: mobilesubstrate, preferenceloader, firmware (>= 9.0)
+Conflicts: com.julioverne.lowerinstall
+Description: Install apps that require a newer iOS version. Hooks installd to skip device-family/thinning/metadata checks, and spoofs the App Store User-Agent (itunesstored on iOS 9, appstored on iOS 10+) so metadata servers return IPAs for a spoofed OS version. Inspired by julioverne/LowerInstall.
+Maintainer: PlayDay <18056374+playday3008@users.noreply.github.com>
+Author: PlayDay
+Section: Tweaks
+Architecture: iphoneos-arm
+Version: 1.0.1
+Installed-Size: 580
+Depiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.0.1_iphoneos-arm/depiction.html
+SileoDepiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.0.1_iphoneos-arm/sileo.json
+Filename: dev.playday3008.lowerinstall_1.0.1_iphoneos-arm.deb
+Size: 30206
+MD5sum: 1db9e5394441d1b12bb2a2e5a4ef045e
+SHA1: 335bdbef4349a146f5e9c99393ba36412a56f865
+SHA256: 5e8b166f08242bd71a2c0379730f8c13ad41c7cf226c8f8483265d665f8e7671
+SHA512: 5cab603fe4e18c729e28a71ac09b4b4531cc9fad34845d9d8b77de93811b242e146d42791952f80e8d5c211b1329a0743e96a040347e8835d9fd1463ff58eb69
+
+Package: dev.playday3008.lowerinstall
+Name: LowerInstall
+Depends: mobilesubstrate, preferenceloader, firmware (>= 5.0)
+Conflicts: com.julioverne.lowerinstall
+Description: Install apps requiring a newer iOS version on older devices. Hooks installd to skip device-family/thinning/metadata checks and spoofs the App Store User-Agent so metadata servers return IPAs for a spoofed OS version. Supports iOS 5.0+. Inspired by julioverne/LowerInstall.
+Maintainer: PlayDay <18056374+playday3008@users.noreply.github.com>
+Author: PlayDay
+Section: Tweaks
+Architecture: iphoneos-arm
+Version: 1.5.0
+Installed-Size: 536
+Depiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.5.0_iphoneos-arm/depiction.html
+SileoDepiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.5.0_iphoneos-arm/sileo.json
+Filename: dev.playday3008.lowerinstall_1.5.0_iphoneos-arm.deb
+Size: 40456
+MD5sum: 16dea42519f79c302cab58a9c95d2ef4
+SHA1: 1c579a2c20d71ba8a1f58a0cae2d7da339443fc5
+SHA256: dbd3cee019821c4363d6ca6fc92f04df9fde2cb6f2d74047d7dde9315d945345
+SHA512: 1a60c7a93fe1c51559279027ae0fe8c63627e39ca9057d2e171705fb3f9492ad7ec4a69d2a8060426709c38ba9c5bfaed7de0d4ff44d77cf9263c96b2118775a
+
+Package: dev.playday3008.lowerinstall
+Name: LowerInstall
+Depends: mobilesubstrate, preferenceloader, firmware (>= 5.0)
+Conflicts: com.julioverne.lowerinstall
+Description: Install apps requiring a newer iOS version on older devices. Hooks installd to skip device-family/thinning/metadata checks and spoofs the App Store User-Agent so metadata servers return IPAs for a spoofed OS version. Supports iOS 5.0+. Inspired by julioverne/LowerInstall.
+Maintainer: PlayDay <18056374+playday3008@users.noreply.github.com>
+Author: PlayDay
+Section: Tweaks
+Architecture: iphoneos-arm
+Version: 1.5.1
+Installed-Size: 536
+Depiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.5.1_iphoneos-arm/depiction.html
+SileoDepiction: https://playday-ios.github.io/repo/depictions/dev.playday3008.lowerinstall_1.5.1_iphoneos-arm/sileo.json
+Filename: dev.playday3008.lowerinstall_1.5.1_iphoneos-arm.deb
+Size: 40430
+MD5sum: c555ac585ca87f6d3b3de17a56eeff3d
+SHA1: 882fd8b753eba9746c4397623172d11669259997
+SHA256: d42c26a3b7081bc6d13388f2147e47781b1473eed8d30972c20e5addd18789d8
+SHA512: 32e3a38dbb4bf553445fca74bbe4fada9b0a8a0434e2ee27fcac94ea20677b9e7f3f2a39f9b6d1a97a95d6a6bd60804f08aefffe99b80b302811bc601447b0a2

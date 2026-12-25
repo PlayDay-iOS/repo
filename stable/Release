@@ -1,0 +1,28 @@
+Origin: PlayDay-iOS
+Label: PlayDay-iOS
+Suite: stable
+Codename: stable
+Date: Fri, 25 Dec 2026 21:31:23 UTC
+Architectures: iphoneos-arm iphoneos-arm64 all
+Components: .
+Description: APT repository for iOS packages published by PlayDay.
+MD5Sum:
+ c32c3ecb7d9cf880b4b68c23e5874437           201654 Packages
+ aaecdbaa2157e258d78978279b44de7b            36733 Packages.bz2
+ 0415192db40f2f7b843c556f62a4919e            34907 Packages.gz
+ a4d85ad5f1f9f9f41a42ed2faee0852d            36932 Packages.xz
+SHA1:
+ b15bc29ac465205964164fb4735c69bfcf4bf528           201654 Packages
+ af8419d382e75ef2de4597f301977218509dd51f            36733 Packages.bz2
+ 641c4f6aeae0c8bff0a4d9b0eebfd6405f08e053            34907 Packages.gz
+ 437609dd530cc583e6e6b1cecd53f72793b120a1            36932 Packages.xz
+SHA256:
+ 7df7068bd4e5878c92a12f84a8b3e9adb81917ef5f3673e94c673bd405e09c9f           201654 Packages
+ dd823e15373476003f85828af1c1b9c8462161e8116ffe9561c904782047f98f            36733 Packages.bz2
+ 2ef5cde75a44c4b8d5657f2f722e512902f4ca751831ff8b78a80f313ccb68ed            34907 Packages.gz
+ 1923b195cf4b30cb3ad1e6363e5f53db23a9e7d36c35920baeb580eb37023d47            36932 Packages.xz
+SHA512:
+ d4821c43cb9eea6cf62ebd16c4bc382476d8fe92c61a354cd2fda00e7fe2ae30893a7c9081bc6dad7820f1a189d1718a1ded4ce0c5a9cc1def4b43e4329da9e9           201654 Packages
+ d02d20ad0b90e01a2062c4ff9b33e84177ec856953bd46cd7fb9762ae35fbebcfd2f8bbbf4ea816cb5cc7b6ca47ca95ca33371256c0e3be26c85c656f0f1554d            36733 Packages.bz2
+ 991762432a23590795cb766660863b6e83f8f2fcd6cfe59806cf7cbed416efaf18be97f8ddc362999ec94de8478950700d7045b0b7c31d5e67d6d6e930145a87            34907 Packages.gz
+ 57defa55cf8fc6f30128309c702ab2b7dd283bb01eebd16c3d46d11e44be80cdc830572aafb027302e7db165ad67994906fda1321602ff86cae6ea62c90682e6            36932 Packages.xz
